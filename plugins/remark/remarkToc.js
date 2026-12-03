@@ -1,4 +1,4 @@
-import { visit } from "unist-util-visit";
+import { EXIT, visit } from "unist-util-visit";
 import { slug } from "github-slugger";
 import { toString } from "mdast-util-to-string";
 import { parseHeadingsToTocs } from "../utils";
@@ -8,6 +8,18 @@ export const remarkToc = (options) => {
   const uniqueId = {};
 
   return (tree) => {
+    // The same MDX can be rendered with different props by different routes.
+    if (!options.exportRef.hasConditionalHeadings) {
+      visit(tree, "containerDirective", (node) => {
+        if (node.name !== "if") return;
+        visit(node, "heading", () => {
+          options.exportRef.hasConditionalHeadings = true;
+          return EXIT;
+        });
+        if (options.exportRef.hasConditionalHeadings) return EXIT;
+      });
+    }
+
     const headings = [];
     visit(tree, "heading", (node, i, parent) => {
       const textContent = toString(node);

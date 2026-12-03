@@ -52,6 +52,14 @@ export const useDynamicTOC = (containerSelector = '.article-content', disabled =
 
       if (!title) return;
 
+      // :::if 用内联样式隐藏分支，未激活的 Tab 仍然可以通过目录跳转。
+      for (
+        let branch = element.closest<HTMLElement>('.choose-one');
+        branch;
+        branch = branch.parentElement?.closest<HTMLElement>('.choose-one') ?? null
+      ) {
+        if (branch.style.display === 'none') return;
+      }
 
 
       // 过滤掉不应该出现在TOC中的标题

@@ -13,7 +13,7 @@ export const Heading = (props: HeadingProps & React.HTMLAttributes<HTMLHeadingEl
       <Tag {...rest} id={id} style={style || null} className={`${className || ""}`}>
         {children}
       </Tag>
-      {level === 1 && date && <LastUpdated date={date} />}
+      {level === 1 && style?.display !== "none" && date && <LastUpdated date={date} />}
     </>
   );
 };

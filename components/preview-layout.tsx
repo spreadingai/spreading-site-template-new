@@ -410,10 +410,14 @@ const PreviewLayout = ({
     if (useStaticToc) {
       return toc;
     }
+    // 条件标题在编译时尚未按 props 筛选，动态目录为空时不能回退到全部分支。
+    if (mdxSource?.hasConditionalHeadings) {
+      return dynamicToc;
+    }
     // 如果动态TOC有内容，优先使用动态TOC（包含组件生成的标题）
     // 否则使用静态TOC作为后备
     return dynamicToc && dynamicToc.length > 0 ? dynamicToc : toc;
-  }, [dynamicToc, toc, shouldShowToc, useStaticToc]);
+  }, [dynamicToc, toc, shouldShowToc, useStaticToc, mdxSource?.hasConditionalHeadings]);
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const tocFormatData = useMemo(() => {

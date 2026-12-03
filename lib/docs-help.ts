@@ -214,6 +214,7 @@ class DocsController {
     const mdxSource = {
       ...bundledSource,
       lastUpdatedDate: resolveLastUpdatedDate(lastUpdatedMetadata),
+      hasConditionalHeadings: Boolean(tocRef.hasConditionalHeadings),
     };
 
     // Copy frontmatter img
